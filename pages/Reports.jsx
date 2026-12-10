@@ -57,6 +57,7 @@ export default function Reports() {
       // alert(data.message || "Absent processing complete!");
       loadReport(date); // Refresh report list
     } catch (err) {
+      console.log(err)
       console.error("Auto Absent Error:", err);
       alert(err.response?.data?.message || "Failed to process absent records");
     } finally {

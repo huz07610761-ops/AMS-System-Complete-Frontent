@@ -15,6 +15,7 @@ export default function StudentPortal() {
   const [activeAssignmentId, setActiveAssignmentId] = useState(null); // Fixed ReferenceError
   const [mode, setMode] = useState("submit");
   const [loading, setLoading] = useState(false);
+  const [batch,setBatch] = useState("")
 
   const [submittingAssignmentId, setSubmittingAssignmentId] = useState(null);
   const [link, setLink] = useState("");
@@ -59,16 +60,25 @@ export default function StudentPortal() {
     }
   }
 
+  useEffect(()=>{
+    setBatch(user.batch)
+  },[])
+
+  
+
+
   async function handleAssignmentSubmit(e, assignmentId) {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await api.post(`/assignments/${assignmentId}/submit`, {
+      const securedata = await api.post(`/assignments/${assignmentId}/submit`, {
         studentId: user?._id || user?.id,
         link,
         description,
         image,
+        batch,
       });
+      console.log(securedata)
       alert("Assignment successfully submit ho gaya hai!");
       setActiveAssignmentId(null);
       setLink("");

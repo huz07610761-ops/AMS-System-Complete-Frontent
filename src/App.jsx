@@ -8,15 +8,19 @@ import Reports from "../pages/Reports.jsx";
 import Insights from "../pages/Insights.jsx";
 import Courses from "../pages/Courses.jsx";
 import StudentPortal from "../pages/StudentPortal.jsx";
+import TeacherPortal from "../pages/TeacherPortal.jsx"; // <-- Teacher Portal Import
+import TeacherRegister from "../pages/TeacherRegister.jsx"; // <-- Teacher Register Import
 import AdminLayout from "../components/AdminLayout.jsx";
 import ProtectedRoute from "../components/ProtectedRoute.jsx";
 import Quizzes from "../pages/Quizzes.jsx"; // admin quiz page (next step)
 import AssignmentsAdmin from "../pages/AssignmentsAdmin.jsx";
+import AdminTeachers from "../pages/AdminTeachers.jsx";
 
 export default function App() {
   return (
     <Routes>
             <Route path="/" element={<Login />} />
+            <Route path="/teacher-register" element={<TeacherRegister />} />
 
       {/* Student Portal */}
       <Route
@@ -24,6 +28,16 @@ export default function App() {
         element={
           <ProtectedRoute allowedRole="student">
             <StudentPortal />
+          </ProtectedRoute>
+        }
+      />
+
+        {/* Teacher Portal */}
+      <Route
+        path="/teacher"
+        element={
+          <ProtectedRoute allowedRole="teacher">
+            <TeacherPortal />
           </ProtectedRoute>
         }
       />
@@ -45,6 +59,7 @@ export default function App() {
         <Route path="courses" element={<Courses />} />
         <Route path="assignmentsadmin" element={<AssignmentsAdmin />} />
         <Route path="quizzes" element={<Quizzes />} />
+        <Route path="teachers-approval" element={<AdminTeachers />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
